@@ -1,0 +1,16 @@
+site,code_system,code,component,project,method_sensitive
+East,result,001,A,Atlas,yes
+East,result,001,A,Beacon,no
+West,result,001,A,Beacon,yes
+East,result,002,A,Atlas,
+East,result,003,A,Delta,yes
+East,result,004,A,Beacon,yes
+East,result,005,A,Delta,yes
+East,result,006,A,Atlas,yes
+East,result,007,A,Delta,no
+East,result,008,A,Beacon,yes
+East,result,009,A,Atlas,no
+East,result,011,A,Delta,no
+East,result,012,A,Beacon,no
+East,result,013,A,Atlas,no
+East,result,014,A,Atlas,no

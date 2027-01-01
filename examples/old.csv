@@ -1,0 +1,17 @@
+site,code_system,code,component,label,specimen,unit,method,target,status
+East,result,001,A,Alpha,S1,U1,M1,T1,active
+West,result,001,A,Alpha,S1,U1,M1,T1,active
+East,result,002,A,Beta,S1,unit-A,M1,T2,active
+East,result,003,A,Gamma,S1,U1,M1,T3,active
+East,result,004,A,Delta,S1,U1,M1,T4,active
+East,result,005,A,Epsilon,S1,U1,M1,T5,active
+East,result,006,A,Zeta,S1,U1,M1,T6,active
+East,result,007,A,Eta,S1,U1,M1,T7,active
+East,result,008,A,Theta,S1,U1,M1,T8,active
+East,result,009,A,Iota,S1,U1,M1,T9,active
+East,result,010,A,Kappa,S1,U1,M1,T10,active
+East,result,011,A,Lambda,S1,U1,M1,T11,active
+East,result,012,A,Mu,S1,U1,M1,T12,active
+East,result,013,A,Nu,S1,mg/L,M1,T13,active
+East,result,014,A,Xi,S1,unit-A,M1,T14,active
+East,result,015,A,Omicron,S1,U1,M1,T15,active

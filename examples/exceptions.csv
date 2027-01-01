@@ -1,0 +1,3 @@
+scope,site,code_system,code,component,field,before,after,old_date,new_date,expires,reason
+fictional-network,East,result,002,A,unit,unit-A,unit-B,2026-01-01,2026-02-01,2026-02-28,Fictional notation change approved for this component
+fictional-network,East,result,007,A,label,Eta,ETA,2026-01-01,2026-02-01,2026-02-28,Display capitalization reviewed

@@ -1,0 +1,6 @@
+{
+  "scope": "fictional-network",
+  "old": {"date": "2026-01-01", "complete": true},
+  "new": {"date": "2026-02-01", "complete": true},
+  "manifest_date": "2026-01-01"
+}
