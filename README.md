@@ -80,3 +80,8 @@ A useful first contribution is a minimal fictional case that breaks the
 comparison. Include the expected route, actual output, Python version and a
 regression test. Run the suite before opening a pull request. Keep private
 catalogs, data exports, screenshots and credentials out of issues and commits.
+
+## Public metadata checks
+
+See the [benchmark](BENCHMARK.md) for reproducible dictionary and unit
+notice checks. The study assignments in the pilot are still fictional.
