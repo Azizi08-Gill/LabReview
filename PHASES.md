@@ -7,8 +7,8 @@
 | 3. Study compatibility | Prototype complete 2027-01-01 | [Optional unit checks](README.md#check-the-current-catalog-against-study-units) cover unchanged catalogs, missing values, exclusions and conflicts. Synthetic cases only. |
 | 4. Alternative comparison | Synthetic comparison complete 2027-01-01 | [20 assignments](VALIDATION.md#study-unit-comparison) yielded the same decisions under LabReview and the full spreadsheet rules. Human costs remain unknown. |
 | 5. Local report | Complete 2027-01-01 | [Offline report](README.md#browse-a-report-offline) tested in headless Chrome at desktop and mobile widths with network disabled. All demo rows also render without JavaScript. |
-| 6. Packaging | Next | Include both labreview and labreview_html. Test clean installs, CLI entry point, offline tests and CI against supported Python versions. |
-| 7. Release decision | Pending | Reassess [evidence](VALIDATION.md), licenses and independent use. Document remaining gaps before deciding on a first release. |
+| 6. Packaging | Local builds verified 2027-01-01 | [Build instructions](README.md#verify-a-build). Clean installs on Python 3.12 and 3.15. Check the [CI matrix](https://github.com/Azizi08-Gill/LabReview/actions/workflows/ci.yml) for each commit. |
+| 7. Release decision | Next | Reassess [evidence](VALIDATION.md), licenses and independent use. Document remaining gaps before deciding on a first release. |
 
 ## 2027-01-01
 

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "labreview"
+dynamic = ["version"]
+description = "Review lab catalog edits and declared study unit requirements offline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.urls]
+Repository = "https://github.com/Azizi08-Gill/LabReview"
+Issues = "https://github.com/Azizi08-Gill/LabReview/issues"
+
+[project.scripts]
+labreview = "labreview:main"
+
+[tool.hatch.version]
+path = "labreview.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["labreview.py", "labreview_html.py"]
+
+[tool.hatch.build.targets.sdist]
+# Restrict packaging to named files, including the fictional pilot inputs.
+ignore-vcs = true
+only-include = [
+  "pyproject.toml", "LICENSE", "README.md", "PHASES.md", "BENCHMARK.md", "VALIDATION.md",
+  "labreview.py", "labreview_html.py", "benchmark.py", "tools/check_install.py",
+  "test_benchmark.py", "test_html.py", "test_labreview.py", "test_notices.py",
+  "test_pilot.py", "test_unit_comparison.py", "test_units.py",
+  "examples/config.json", "examples/projects.csv", "examples/exceptions.csv",
+  "examples/old.csv", "examples/new.csv", "examples/unit_rules.csv",
+  "pilot/README.md", "pilot/Review.xlsx", "pilot/Units.xlsx",
+  "pilot/A/config.json", "pilot/A/projects.csv", "pilot/A/exceptions.csv",
+  "pilot/A/old.csv", "pilot/A/new.csv",
+  "pilot/B/config.json", "pilot/B/projects.csv", "pilot/B/exceptions.csv",
+  "pilot/B/old.csv", "pilot/B/new.csv",
+]

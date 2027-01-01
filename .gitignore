@@ -10,3 +10,6 @@ __pycache__/
 
 .research/
 *.html
+/dist/
+/build/
+*.egg-info/

@@ -7,6 +7,43 @@ owner stays in the report.
 
 **Research prototype · synthetic metadata only · Python 3.10+ · MIT**
 
+## Install the development version
+
+From a fresh checkout or an extracted source archive, create a virtual
+environment and install from the current directory. Building from source
+requires a connection to retrieve the build backend unless it is cached.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+labreview --version
+labreview examples --check-units --html review.html
+```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
+For an offline install, replace the pip command with
+`python -m pip install --no-index --no-deps /path/to/labreview-0.1.0a1-py3-none-any.whl`.
+The wheel contains the CLI and HTML renderer. The examples and test suite
+are in the source archive or checkout. After installation, pass the path
+to an input directory when running from elsewhere.
+
+## Verify a build
+
+Use a clean checkout with no previous build in dist. The following commands
+build a source archive and then build the wheel from that archive.
+The final check installs the wheel in a fresh temporary environment without
+contacting a package index and tests both output formats.
+
+```sh
+python -m pip install "build>=1.2,<2"
+python -m build
+python tools/check_install.py dist/labreview-0.1.0a1-py3-none-any.whl
+```
+
+CI runs the tests and installation check for Python 3.10 through 3.15.
+It does not upload packages or publish releases.
+
 ## Try it
 
 From the repository root, run these commands with Python's standard library.

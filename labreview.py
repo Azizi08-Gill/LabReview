@@ -5,6 +5,8 @@ from datetime import date
 import json
 from pathlib import Path
 
+__version__ = "0.1.0a1"
+
 KEY = ("site", "code_system", "code", "component")
 FIELDS = ("label", "specimen", "unit", "method", "target", "status")
 APPROVAL = ("scope", *KEY, "field", "before", "after", "old_date", "new_date")
@@ -181,6 +183,7 @@ def compare(folder, *, check_units=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"labreview {__version__}")
     parser.add_argument("folder", type=Path, help="Directory containing the input files")
     parser.add_argument("--check-units", action="store_true",
                         help="Check new.csv against per-study unit_rules.csv")
