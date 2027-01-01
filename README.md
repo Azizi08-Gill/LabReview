@@ -63,6 +63,8 @@ markers are unknown, unk, n/a, null and ? in any letter case. Other labels
 are opaque strings. This check does not translate codes, validate unit
 vocabularies, convert values or determine whether anyone qualifies for a study.
 Omitting the flag skips this file and preserves the original JSON format.
+See the [spreadsheet comparison](VALIDATION.md#study-unit-comparison)
+for examples of two conflicting rules and four unnecessary reviews.
 
 ## Input contract
 

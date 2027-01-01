@@ -95,3 +95,48 @@ expected units, compare a simple exact-match spreadsheet check with the
 current report on unchanged catalogs. Do not infer conversions or equivalence.
 If existing reports already identify the responsible studies at lower cost,
 prefer that workflow.
+
+## Study unit comparison
+
+On 2027-01-01 we checked 20 new fictional study assignments against a
+handwritten answer key. Ten require review. Each assignment is one site,
+result code and study, with component X held constant. Both catalog snapshots
+contain the same records in different orders. The change ledger stays empty.
+
+| Method | Reviews requested | Correct reviews | Missed reviews | Extra reviews |
+| --- | ---: | ---: | ---: | ---: |
+| Spreadsheet with one expected unit | 12 | 8 | 2 | 4 |
+| Spreadsheet with all rules in this exercise | 10 | 10 | 0 | 0 |
+| LabReview with unit checks | 10 | 10 | 0 | 0 |
+
+Open [the fictional workbook](pilot/Units.xlsx). Column I skips review only
+when the first allowed value is present and exactly matches the current unit.
+Column J checks for contradictory constraints. Column K uses both allowed
+values, one exclusion, record presence and unknown unit markers.
+
+- Rows 9 and 10 match the first allowed value but contain contradictory rules.
+  Both require review, even when the conflicting unit is an alternative.
+- Rows 5 and 16 match the second allowed value. Rows 8 and 19 have only an
+  exclusion that does not match. The one-unit baseline flags all four.
+- Row 11 has a missing unit. Row 12 lacks the record itself. Both need review.
+  Skip means no review under these rules, without implying study eligibility.
+
+### Reproduce the comparison
+
+Run `python3 -m unittest -v test_unit_comparison` from the repository root.
+The [test module](test_unit_comparison.py) holds the cases and expected
+assignment identities separately. It generates temporary catalog and study
+files, runs LabReview and checks the exact assignments. It also verifies
+the workbook's saved inputs and cached decisions. The test suite does not
+execute Excel. Recalculate and inspect the formulas in a copy when editing.
+
+The workbook starts with aligned rows. LabReview joins records by key.
+The exercise did not time preparation, maintenance or human review. The same
+author designed the examples and the key. These counts do not measure
+performance on unseen data or prove an advantage over spreadsheets.
+
+For a timed trial, have independent reviewers label fresh cases first.
+Give both methods the same unjoined inputs. Include the cost of joining
+and refreshing study links, then record review minutes and assignment
+errors separately. If a maintained workbook takes less effort at equal
+reliability, keep the workbook.
