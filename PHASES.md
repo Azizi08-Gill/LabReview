@@ -6,8 +6,8 @@
 | 2. Public metadata benchmark | Complete 2027-01-01 | [Offline replay](BENCHMARK.md) compared exact IDs across releases and exact unit changes within one notice. |
 | 3. Study compatibility | Prototype complete 2027-01-01 | [Optional unit checks](README.md#check-the-current-catalog-against-study-units) cover unchanged catalogs, missing values, exclusions and conflicts. Synthetic cases only. |
 | 4. Alternative comparison | Synthetic comparison complete 2027-01-01 | [20 assignments](VALIDATION.md#study-unit-comparison) yielded the same decisions under LabReview and the full spreadsheet rules. Human costs remain unknown. |
-| 5. Local report | Next | Present review items, unmatched keys, assumptions and limitations in escaped offline HTML. |
-| 6. Packaging | Pending | Test clean installs, CLI entry point, offline tests and CI against supported Python versions. |
+| 5. Local report | Complete 2027-01-01 | [Offline report](README.md#browse-a-report-offline) tested in headless Chrome at desktop and mobile widths with network disabled. All demo rows also render without JavaScript. |
+| 6. Packaging | Next | Include both labreview and labreview_html. Test clean installs, CLI entry point, offline tests and CI against supported Python versions. |
 | 7. Release decision | Pending | Reassess [evidence](VALIDATION.md), licenses and independent use. Document remaining gaps before deciding on a first release. |
 
 ## 2027-01-01

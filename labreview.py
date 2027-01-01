@@ -184,9 +184,20 @@ def main():
     parser.add_argument("folder", type=Path, help="Directory containing the input files")
     parser.add_argument("--check-units", action="store_true",
                         help="Check new.csv against per-study unit_rules.csv")
+    parser.add_argument("--html", type=Path, metavar="REPORT.html",
+                        help="Create a new offline HTML file instead of printing JSON")
     args = parser.parse_args()
     try:
         report = compare(args.folder, check_units=args.check_units)
+        if args.html:
+            from labreview_html import render
+
+            if args.html.suffix.lower() != ".html":
+                parser.error("Choose a new file ending in .html")
+            page = render(report)
+            with args.html.open("x", encoding="utf-8") as output:
+                output.write(page)
+            return
     except (ValueError, TypeError, KeyError, csv.Error, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2, sort_keys=True))

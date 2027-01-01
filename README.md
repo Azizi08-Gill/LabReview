@@ -28,6 +28,29 @@ stays unchanged. Remove the East 003 link from a **copy** of projects.csv
 and run again. Its specimen change moves to `unlinked`. The report still has
 14 entries. Losing one of several links can still leave a study unidentified.
 
+## Browse a report offline
+
+```sh
+python3 labreview.py examples --check-units --html review.html
+```
+
+Open the new file in a browser. No server or network is required. Choose
+a fresh filename each time. Without `--html`, the command prints JSON as before.
+The example includes fictional data only.
+
+- **Catalog changes** shows the old and new values and all linked studies.
+  Open a record to see its full contents. Check the review list when only
+  some studies need to act.
+- **Unit checks** shows one row per declared rule group, even for unchanged
+  tests. Without `--check-units`, the report marks this section as unchecked.
+- **Unmatched keys** lists study links missing from both snapshots.
+
+Search and study selection carry across sections. Disposition resets when
+switching sections. Reset clears every filter. Summary counts always refer
+to the full report. Without JavaScript all sections are displayed together.
+Filtering does not redact anything. The file retains metadata, study names
+and approval notes, so treat it like the inputs.
+
 ## Check the current catalog against study units
 
 ```sh
