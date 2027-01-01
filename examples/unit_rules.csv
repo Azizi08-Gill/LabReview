@@ -1,0 +1,10 @@
+site,code_system,code,component,project,rule,unit
+East,result,001,A,Atlas,allow,U1
+East,result,001,A,Atlas,allow,U2
+East,result,001,A,Beacon,exclude,U2
+West,result,001,A,Beacon,allow,U2
+East,result,002,A,Atlas,allow,unit-A
+East,result,008,A,Beacon,allow,U1
+East,result,011,A,Delta,allow,U1
+East,result,012,A,Beacon,allow,U1
+East,result,013,A,Atlas,allow,mg/L

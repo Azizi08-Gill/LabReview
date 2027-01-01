@@ -28,6 +28,42 @@ stays unchanged. Remove the East 003 link from a **copy** of projects.csv
 and run again. Its specimen change moves to `unlinked`. The report still has
 14 entries. Losing one of several links can still leave a study unidentified.
 
+## Check the current catalog against study units
+
+```sh
+python3 labreview.py examples --check-units
+```
+
+West result 001 stays at U1 in both catalogs. Beacon expects U2, so the
+ordinary change ledger has no West entry but the study check flags it.
+The demo checks eight study links. Two match and six need review. Seven
+other links have no declared rules and remain unchecked.
+
+Use [unit_rules.csv](examples/unit_rules.csv) in the input folder. Each
+row names an existing project link and one literal unit to allow or exclude.
+Multiple allowed values are alternatives. Compare unit text exactly,
+including case. An exclusion takes precedence over an unmatched allow list.
+If any unit is both allowed and excluded, the entire rule group needs review.
+Duplicate rows, unknown links, invalid rules and an empty rule file are errors.
+
+Read `unit_checks.items` separately from the ledger. Every item represents
+one project and one catalog key. A catalog approval never waives a study rule.
+
+| Result | Meaning |
+| --- | --- |
+| matched | The unit is explicitly allowed. |
+| not_excluded | Only exclusions were supplied and none matched. This provides no positive evidence of compatibility. |
+| excluded or not_allowed | The unit is forbidden or absent from the allowed values. |
+| conflict | The rule set contradicts itself. |
+| missing_record or unknown_record | The key is absent from a complete or partial new snapshot, respectively. |
+| missing_unit or unknown_unit | The value is blank, has surrounding whitespace or is a reserved marker. |
+
+All results except matched and not_excluded set `review` to true. Reserved
+markers are unknown, unk, n/a, null and ? in any letter case. Other labels
+are opaque strings. This check does not translate codes, validate unit
+vocabularies, convert values or determine whether anyone qualifies for a study.
+Omitting the flag skips this file and preserves the original JSON format.
+
 ## Input contract
 
 Copy [examples](examples) to a separate directory and pass that directory to
@@ -53,8 +89,8 @@ Start with warnings. Check `unmatched_dependencies` even if the ledger is
 empty. These are project keys absent from both snapshots. Verify the site,
 code system, code, component and export scope before changing any link.
 They do not count as changes. In contrast, an `unlinked` ledger entry is
-a detected change with no listed study. The tool cannot check whether
-unchanged units match a study's eligibility criteria.
+a detected change with no listed study. Use the optional study check
+above to inspect unchanged units.
 
 A project list older than the new snapshot may miss
 links. Check both `review` and `unlinked` routes. All entries retain their

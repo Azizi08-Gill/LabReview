@@ -64,7 +64,57 @@ def differences(old, new, cfg):
                     yield key, field, a, b, field + "_changed"
 
 
-def compare(folder):
+RULE_COLUMNS = (*KEY, "project", "rule", "unit")
+UNKNOWN_UNITS = {"unknown", "unk", "n/a", "null", "?"}
+
+
+def unit_result(actual, allowed, excluded, complete):
+    if allowed & excluded:
+        return "conflict"
+    if actual is None:
+        return "missing_record" if complete else "unknown_record"
+    if not actual.strip():
+        return "missing_unit"
+    if actual.strip() != actual or actual.casefold() in UNKNOWN_UNITS:
+        return "unknown_unit"
+    if actual in excluded:
+        return "excluded"
+    if allowed:
+        return "matched" if actual in allowed else "not_allowed"
+    return "not_excluded"
+
+
+def check_study_units(path, catalog, projects, complete):
+    """Evaluate the current snapshot independently of the change ledger."""
+    groups = {}
+    for identity in read_table(path, RULE_COLUMNS, RULE_COLUMNS):
+        link = identity[:-2]
+        rule, unit = identity[-2:]
+        if link not in projects:
+            raise ValueError(f"{path.name}: no project link for {link}")
+        if rule not in ("allow", "exclude") or unit.casefold() in UNKNOWN_UNITS:
+            raise ValueError(f"{path.name}: invalid rule or unknown unit for {link}")
+        groups.setdefault(link, {"allow": set(), "exclude": set()})[rule].add(unit)
+    if not groups:
+        raise ValueError(f"{path.name}: supply at least one study unit rule")
+
+    items = []
+    for link, rules in sorted(groups.items()):
+        row = catalog.get(link[:-1])
+        actual = row["unit"] if row else None
+        allowed, excluded = rules["allow"], rules["exclude"]
+        result = unit_result(actual, allowed, excluded, complete)
+        items.append({**dict(zip((*KEY, "project"), link)), "actual": actual,
+                      "allowed": sorted(allowed), "excluded": sorted(excluded),
+                      "result": result, "review": result not in ("matched", "not_excluded")})
+    counts = {"checked": len(items), "review": sum(item["review"] for item in items),
+              "matched": sum(item["result"] == "matched" for item in items),
+              "not_excluded": sum(item["result"] == "not_excluded" for item in items),
+              "links_without_rules": len(projects) - len(items)}
+    return {"counts": counts, "items": items}
+
+
+def compare(folder, *, check_units=False):
     cfg = configuration(folder)
     old, new = (read_table(folder / name, KEY + FIELDS, KEY)
                 for name in ("old.csv", "new.csv"))
@@ -121,16 +171,22 @@ def compare(folder):
     counts = {name: sum(row["route"] == name for row in ledger)
               for name in ("review", "unlinked", "approved", "method_opt_out")}
     counts.update(total=len(ledger), linked=len(ledger) - counts["unlinked"])
-    return {"inputs": cfg, "warnings": warnings, "counts": counts,
-            "unmatched_dependencies": unmatched, "ledger": ledger}
+    report = {"inputs": cfg, "warnings": warnings, "counts": counts,
+              "unmatched_dependencies": unmatched, "ledger": ledger}
+    if check_units:
+        report["unit_checks"] = check_study_units(
+            folder / "unit_rules.csv", new, projects, cfg["new"]["complete"])
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, help="Directory containing the five input files")
+    parser.add_argument("folder", type=Path, help="Directory containing the input files")
+    parser.add_argument("--check-units", action="store_true",
+                        help="Check new.csv against per-study unit_rules.csv")
     args = parser.parse_args()
     try:
-        report = compare(args.folder)
+        report = compare(args.folder, check_units=args.check_units)
     except (ValueError, TypeError, KeyError, csv.Error, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2, sort_keys=True))
