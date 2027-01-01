@@ -3,6 +3,33 @@
 **Decision on 2027-01-01** — Keep the prototype small until research teams
 confirm that assigning changes to studies is a recurring problem.
 
+## Release review
+
+**Pilot the alpha. Defer stable distribution.** The candidate at
+[58f1b24](https://github.com/Azizi08-Gill/LabReview/commit/58f1b24)
+passed the offline installation check and [six Python jobs](https://github.com/Azizi08-Gill/LabReview/actions/runs/53139627716).
+The wheel contains the CLI, renderer and package metadata including the MIT
+license. The source archive includes fictional fixtures. The downloaded
+[benchmark sources](BENCHMARK.md) remain separate under their own terms.
+
+The benchmark checked event detection. The [study exercise](#study-unit-comparison)
+showed equal assignment accuracy with the full spreadsheet rules. Neither
+test measured the effort to keep a project list current. We have no verified
+independent pilot results. Repository activity alone cannot establish use.
+
+Start with one analyst from each of two teams. Before showing the tool,
+ask about their last catalog update. Use the [fictional tasks](pilot/README.md)
+in opposite tool orders. Record assignment errors, unlinked changes and review
+time separately. For prebuilt views, setup and maintenance time are unknown.
+Keep responses local. Never commit participant notes.
+
+Revisit the decision when two reviewers describe a recurring unresolved
+problem, someone can maintain the links and a team wants a follow-up trial.
+Before claiming an advantage, compare both workflows from unjoined inputs
+and investigate every missed assignment. If maintaining links is impractical,
+test an unlinked change list first. If the existing workflow is equally reliable
+and cheaper, recommend keeping it.
+
 ## What we know
 
 [ARUP's change summaries](https://www.aruplab.com/testing/updates/hotlines)
