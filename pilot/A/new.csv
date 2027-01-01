@@ -1,0 +1,8 @@
+site,code_system,code,component,label,specimen,unit,method,target,status
+Elm,order,017,X,TestA7,S1,mg/L,M1,T7,active
+Lake,result,017,X,TestA6,S1,mg/L,M1,T6,active
+Elm,result,061,X,TestA5,S3,mg/L,M1,T8,active
+Elm,result,059,X,TESTA4,S1,mg/L,M1,T4,active
+Elm,result,038,X,TestA2,S1,mg/L,M2,T2,active
+Elm,result,026,X,TestA1,S2,mg/L,M1,T1,active
+Elm,result,017,X,TestA0,S1,MG/L,M1,T0,active

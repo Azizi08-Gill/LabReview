@@ -39,3 +39,9 @@ Proceed to a larger pilot only if two people report recurring unresolved
 work, someone can maintain the list and a team wants to try the demo.
 If the spreadsheet is as reliable and cheaper overall, retain the simpler
 workflow. No pilot or real-world benefit has been established.
+
+## Try the comparison
+
+The [review exercise](pilot/README.md) includes two matched batches and a
+spreadsheet baseline. Both methods match the draft key on these fixtures.
+Independent review, setup time and maintenance costs remain unmeasured.

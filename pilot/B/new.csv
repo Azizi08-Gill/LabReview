@@ -1,0 +1,8 @@
+site,code_system,code,component,label,specimen,unit,method,target,status
+Bay,order,073,X,TestB7,S1,mg/L,M1,T7,active
+Hill,result,073,X,TestB6,S1,mg/L,M1,T6,active
+Bay,result,052,X,TestB5,S3,mg/L,M1,T8,active
+Bay,result,035,X,TESTB4,S1,mg/L,M1,T4,active
+Bay,result,064,X,TestB2,S1,mg/L,M2,T2,active
+Bay,result,042,X,TestB1,S2,mg/L,M1,T1,active
+Bay,result,073,X,TestB0,S1,MG/L,M1,T0,active
