@@ -88,6 +88,13 @@ def compare(folder):
         warnings.append("Project list predates the new snapshot. Verify all links.")
     if not all(cfg[s]["complete"] for s in ("old", "new")):
         warnings.append("Partial snapshot. Absence cannot establish a catalog change.")
+    # A stale project key can be invisible even when both catalogs are complete.
+    unmatched = [
+        {**dict(zip(KEY, key)), "projects": list(studies)}
+        for key, studies in links.items() if key not in old and key not in new
+    ]
+    if unmatched:
+        warnings.append("Some project keys occur in neither snapshot. Check scope and links.")
     ledger = []
     for key, field, before, after, event in differences(old, new, cfg):
         linked = links.get(key, {})
@@ -114,7 +121,8 @@ def compare(folder):
     counts = {name: sum(row["route"] == name for row in ledger)
               for name in ("review", "unlinked", "approved", "method_opt_out")}
     counts.update(total=len(ledger), linked=len(ledger) - counts["unlinked"])
-    return {"inputs": cfg, "warnings": warnings, "counts": counts, "ledger": ledger}
+    return {"inputs": cfg, "warnings": warnings, "counts": counts,
+            "unmatched_dependencies": unmatched, "ledger": ledger}
 
 
 def main():

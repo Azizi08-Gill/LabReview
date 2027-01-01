@@ -49,7 +49,14 @@ snapshot, so historical reports remain reproducible.
 
 ## Read the report
 
-Start with warnings. A project list older than the new snapshot may miss
+Start with warnings. Check `unmatched_dependencies` even if the ledger is
+empty. These are project keys absent from both snapshots. Verify the site,
+code system, code, component and export scope before changing any link.
+They do not count as changes. In contrast, an `unlinked` ledger entry is
+a detected change with no listed study. The tool cannot check whether
+unchanged units match a study's eligibility criteria.
+
+A project list older than the new snapshot may miss
 links. Check both `review` and `unlinked` routes. All entries retain their
 raw values. A missing row is not proof of retirement. An absence in a partial
 snapshot is marked `unknown_old` or `unknown_new`. Such entries count toward
