@@ -33,7 +33,7 @@ only-include = ["labreview.py", "labreview_html.py"]
 # Restrict packaging to named files, including the fictional pilot inputs.
 ignore-vcs = true
 only-include = [
-  "pyproject.toml", "LICENSE", "README.md", "PHASES.md", "BENCHMARK.md", "VALIDATION.md",
+  "pyproject.toml", "LICENSE", "README.md", "GUIDE.md", "PHASES.md", "BENCHMARK.md", "VALIDATION.md",
   "labreview.py", "labreview_html.py", "benchmark.py", "tools/check_install.py",
   "test_benchmark.py", "test_html.py", "test_labreview.py", "test_notices.py",
   "test_pilot.py", "test_unit_comparison.py", "test_units.py",
