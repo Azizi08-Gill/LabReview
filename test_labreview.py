@@ -29,7 +29,8 @@ class CatalogTests(unittest.TestCase):
     def test_scenarios(self):
         report = compare(self.folder)
         self.assertEqual(report["counts"], dict(total=14, linked=12, unlinked=2,
-                                               review=9, approved=2, method_opt_out=1))
+                                               review=9, approved=2, method_opt_out=1,
+                                               review_assignments=10))
         self.assertTrue(report["warnings"])
         self.assertEqual([r["code"] for r in self.ledger() if r["route"] == "review"],
                          "001 003 004 005 006 008 011 013 014".split())
@@ -37,6 +38,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.record("008")["after"], "")
         self.assertEqual(self.record("013")["after"], "MG/L")
         self.assertTrue(all(row["site"] == "East" for row in self.ledger()))
+
+    def test_shared_change_loses_one_assignment_but_still_needs_review(self):
+        before = compare(self.folder)["counts"]
+        self.change("projects.csv", "East,result,001,A,Beacon,no\n", "")
+        after = compare(self.folder)["counts"]
+        self.assertEqual(after, {**before, "review_assignments": 9})
+        self.assertEqual(self.record("001")["review_projects"], ["Atlas"])
 
     def test_every_single_link_removal_preserves_all_evidence(self):
         path = self.folder / "projects.csv"

@@ -148,6 +148,8 @@ def compare(folder, *, check_units=False):
     if unmatched:
         warnings.append("Some project keys occur in neither snapshot. Check scope and links.")
     ledger = []
+    counts = dict(review=0, unlinked=0, approved=0, method_opt_out=0,
+                  review_assignments=0)
     for key, field, before, after, event in differences(old, new, cfg):
         linked = links.get(key, {})
         approval = None
@@ -167,11 +169,11 @@ def compare(folder, *, check_units=False):
             route = "method_opt_out"
         else:
             route = "review"
+        counts[route] += 1
+        counts["review_assignments"] += len(review)
         ledger.append({**dict(zip(KEY, key)), "field": field, "before": before,
                        "after": after, "event": event, "projects": list(linked),
                        "review_projects": review, "route": route, "approval": approval})
-    counts = {name: sum(row["route"] == name for row in ledger)
-              for name in ("review", "unlinked", "approved", "method_opt_out")}
     counts.update(total=len(ledger), linked=len(ledger) - counts["unlinked"])
     report = {"inputs": cfg, "warnings": warnings, "counts": counts,
               "unmatched_dependencies": unmatched, "ledger": ledger}

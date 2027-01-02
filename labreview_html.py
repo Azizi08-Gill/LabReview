@@ -82,7 +82,8 @@ def render(report):
         coverage = (f'{c["checked"]} study links checked. {c["links_without_rules"]} links '
                     'have no rules. Checks use the current catalog, including unchanged entries.')
     metrics = [("Catalog changes", counts["total"], "All changed fields and records"),
-               ("Change reviews", counts["review"], f'{counts["unlinked"]} more unlinked'),
+               ("Study assignments", counts["review_assignments"],
+                f'{counts["review"]} changes to review · {counts["unlinked"]} unlinked'),
                ("Unit flags", units["counts"]["review"] if units else "—",
                 f'Across {units["counts"]["checked"]} checks' if units else "Not checked"),
                ("Unmatched keys", len(gaps), "Missing in both snapshots")]
@@ -92,7 +93,8 @@ def render(report):
     options = "".join(f'<option value="{escape(p)}">{escape(p)}</option>' for p in sorted(projects))
     panels = [
         panel("Catalog changes", "Before and after", map(change_row, report["ledger"]),
-              "Each row is one change. The study filter includes all links, even opt-outs."),
+              "Each assignment pairs one change with one study asked to review it. "
+              "The study filter includes all links, even opt-outs."),
         panel("Unit checks", "Current unit and rules",
               map(unit_row, units["items"] if units else []), coverage),
         panel("Unmatched keys", "Finding",

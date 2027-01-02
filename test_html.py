@@ -28,6 +28,8 @@ class OfflineReportTests(unittest.TestCase):
         self.assertIn("Unit rules were not checked", page)
         self.assertIn("Absent in partial update", page)
         self.assertIn("Partial snapshot", page)
+        self.assertIn("Study assignments<strong>6</strong>", page)
+        self.assertIn("5 changes to review · 1 unlinked", page)
 
     def test_unmatched_project_is_filterable_without_changes(self):
         report = compare(ROOT / "examples")
